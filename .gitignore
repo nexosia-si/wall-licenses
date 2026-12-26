@@ -1,0 +1,50 @@
+# If you prefer the allow list template instead of the deny list, see community template:
+# https://github.com/github/gitignore/blob/main/community/Golang/Go.AllowList.gitignore
+#
+
+.DS_Store
+
+# Binaries for programs and plugins
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# Test binary, built with `go test -c`
+*.test
+
+# Code coverage profiles and other test artifacts
+*.out
+coverage.html
+coverage.txt
+coverage.xml
+*.coverprofile
+profile.cov
+
+# Dependency directories (remove the comment below to include it)
+# vendor/
+
+# Go workspace file
+go.work
+go.work.sum
+
+# env file
+.env
+
+# Editor/IDE
+# .idea/
+# .vscode/
+
+# --- key material: only the PUBLIC .dat halves are published ---
+# The five-digest scheme's three keys live in .keys/ as raw ed25519 bytes:
+#   .keys/<hash>.dat  PUBLIC half (published, fetched by every client)
+#   .keys/<hash>.key  PRIVATE signing half (NEVER published — secret)
+# The role->name map lives in CODE ONLY (licverify.PubKeyName/PrivKeyName), so
+# there is no idx/manifest to ship. Any index or the legacy PEM/key forms must
+# never reach the public repo.
+.keys/*.key
+.keys/*.pem
+.keys/idx
+.keys/index
+.keys/*.idx
